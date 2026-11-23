@@ -1,3 +1,3 @@
 <?php
-    define('CONTROLLER_DEFAULT', 'Home');
-    define('ACTION_DEFAULT', 'index');
+    // Dirección base del proyecto para el navegador
+    define('BASE_URL', 'http://esqueleto.localhost/');

@@ -6,9 +6,7 @@
  */
 spl_autoload_register(function (string $clase): void {
        // Reemplaza las barras invertidas del namespace (\) por barras de directorio (/)
-    $archivo = __DIR__ . '/src/'
-        . str_replace('\\', '/', $clase)
-        . '.php';
+    $archivo = __DIR__ . '/src/' . str_replace('\\', '/', $clase) . '.php';
 
     if (is_file($archivo)) {    // Comprueba si el archivo PHP para esa clase existe
         require_once $archivo;

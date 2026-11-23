@@ -1,12 +1,5 @@
 <?php
-require_once __DIR__ . '/../autoloader.php';
-require_once __DIR__ . '/../config/config.php';
+require_once dirname(__DIR__) . '/src/bootstrap.php';
 
-use Controllers\FrontController;
-
-
-FrontController::main();
-
-
-
+// echo "<br>" . $_SERVER['REQUEST_METHOD'] . ' ' . $_SERVER['REQUEST_URI'];
     
