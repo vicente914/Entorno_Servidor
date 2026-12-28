@@ -1,0 +1,29 @@
+{
+    "name": "vicente/tienda",
+    "description": "tienda online",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Vicente\\Tienda\\": "src/",
+            "Lib\\": "src/Lib/",
+            "Controllers\\": "src/Controllers/",
+            "Exceptions\\": "src/Exceptions/",
+            "Models\\": "src/Models/",
+            "Repositories\\": "src/Repositories/",
+            "Requests\\": "src/Requests/",
+            "Services\\": "src/Services/"
+        },
+        "files":[
+            "src/Lib/helpers.php"
+        ]
+    },
+    "authors": [
+        {
+            "name": "Vicente Gabriel Piñar Ojeda"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    }
+}

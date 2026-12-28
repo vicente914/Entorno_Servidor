@@ -99,9 +99,14 @@ final class Session
 
     public static function getFlash(string $clave): ?string
     {
-        // TODO: devolver el mensaje Y borrarlo en el mismo instante
+        // Si no existe el mensaje flash, devolvemos null de forma segura
+         if (!isset($_SESSION['_flash'][$clave])) {
+            return null;
+        }
+
         $mensaje = $_SESSION['_flash'][$clave];
-        unset($_SESSION['_flash'][$clave]); //Se borra al instante
+        unset($_SESSION['_flash'][$clave]); // Se borra al instante para que sea de un solo uso
+        
         return $mensaje;
     }
 
