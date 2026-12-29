@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Controllers;
 use Core\Pages;
 use Models\Usuario;
+use Requests\LoginRequest;
 
 class LoginController{
     private Pages $pagina;
@@ -23,10 +24,31 @@ class LoginController{
             return;
         }
 
-        //Recogemos los datos
-        //Esto es peligroso, en realidad se sanea y se valida en vez de hacer esto
-        $usuario = Usuario::fromArray($_POST['usuario'] ?? []);
+        $entrada = $_POST['usuario'] ?? [];
+        $request = new LoginRequest(is_array($entrada) ? $entrada : []);
 
+        if(!$request->esValido()){
+            $this->pagina->render('usuario/acceder', [
+                'datos' => $request->datos(),
+                'errores' => $request->errores()
+            ]);
+            return;
+        }
+
+        $datos = $request->datos();
+
+        // 2. Buscar el usuario (PENDIENTE: aún no los guardas)
+        $usuario = null;
+
+        if($usuario === null || !$usuario->verificarPassword($datos['contraseña'])){
+            $this->pagina->render('usuario/acceder', [
+                'datos' => $datos,
+                'errores' => ['login' => 'Nombre o contraseña incorrectos'] 
+            ]);
+            return;
+        }
+
+        //$usuario = Usuario::fromArray($request->datos());
         $this->pagina->render('usuario/cuenta', ['usuario' => $usuario]);
     }
 }

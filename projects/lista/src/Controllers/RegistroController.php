@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Controllers;
 use Core\Pages;
 use Models\Usuario;
+use Requests\RegistroRequest;
 
 class RegistroController{
     private Pages $pagina;
@@ -13,7 +14,7 @@ class RegistroController{
     }
 
     /**Mostramos el formulario de registro */
-    public function formularioRegistro(){
+    public function formularioRegistro(): void{
         $this->pagina->render('usuario/registro');
     }
 
@@ -24,10 +25,21 @@ class RegistroController{
             return;
         }
 
-        //Recogemos los datos
-        //Esto es peligroso, en realidad se sanea y se valida en vez de hacer esto
-        $usuario = Usuario::fromArray($_POST['usuario'] ?? []);
+        $entrada = $_POST['usuario'] ?? [];
+        $request = new RegistroRequest(is_array($entrada) ? $entrada : []);
 
+        //Si hay errores, al validar los datos, vuelve a mostrar el formulario junto con los errores
+        if(!$request->esValido()){
+            $this->pagina->render('usuario/registro' , [
+                'errores' => $request->errores(),
+                'datos' => $request->datos()
+                ]);
+            return;
+        }
+
+        $usuario = Usuario::fromArray($request->datos());
         $this->pagina->render('usuario/cuenta', ['usuario' => $usuario]);
+
+
     }
 }

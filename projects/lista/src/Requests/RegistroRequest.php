@@ -43,6 +43,7 @@ final class RegistroRequest{
 
         // Si no es un array usamos uno vacio
         $lenguajes = $entrada['lenguajes'] ?? [];
+        $lenguajes = is_array($lenguajes) ? $lenguajes : [];
 
         //Quitamos del array lo que no sea texto
         $lenguajes = array_filter($lenguajes, 'is_string');
@@ -57,5 +58,33 @@ final class RegistroRequest{
             'lenguajes' => $lenguajes,
             'contraseña' => is_string($password) ? $password : ''
         ];
+    }
+
+    //---------VALIDACION---------\\
+    private function validar(){
+        $d = $this->datos;
+
+        // ---- Nombre (obligatorio entre 3-16 alfanumericos) ---
+        if($d['nombre'] === ''){
+            $this->errores['nombre'] = "El nombre es obligatorio";
+        }
+        elseif(mb_strlen($d['nombre']) < 3){
+            $this->errores['nombre'] = "El nombre debe contener mínimo tres caracteres";
+        }
+        elseif(mb_strlen($d['nombre']) > 16){
+            $this->errores['nombre'] = "El nombre no puede tener mas de 16 caracteres";
+        }
+        elseif(!preg_match("/^[a-zA-Z0-9_-]+$/", $d['nombre'])){
+            $this->errores['nombre'] = "El nombre solo puede contener letras, números, guiones y guiones bajos";
+        }
+
+        
+        //---- Contraseña (obligatoria) ----
+        if($d['contraseña'] === ''){
+            $this->errores['contraseña'] = "La contraseña es obligatoria";
+        }
+        elseif(mb_strlen($d['contraseña']) < 8){
+            $this->errores['contraseña'] = "La contraseña debe tener mínimo 8 caracteres";
+        }
     }
 }
